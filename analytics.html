@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics & Reports - Smart Traffic Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="analytics.css" />
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">SP</div>
+      <span class="logo-text">STATE POLICE</span>
+      <span class="logo-sub">DASHBOARD</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">&#8962;</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="live-traffic.html" class="nav-item">
+        <span class="nav-icon">&#128247;</span>
+        <span>Live Traffic Monitoring</span>
+      </a>
+      <a href="signal-control.html" class="nav-item">
+        <span class="nav-icon">&#9881;</span>
+        <span>Signal Control & Optimization</span>
+      </a>
+      <a href="analytics.html" class="nav-item active">
+        <span class="nav-icon">&#128202;</span>
+        <span>Analytics & Reports</span>
+      </a>
+      <a href="incident-management.html" class="nav-item">
+        <span class="nav-icon">&#9888;</span>
+        <span>Incident / Emergency Management</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-date">Tuesday April 23, 2024</div>
+      <div class="sidebar-time">4:28 PM</div>
+      <div class="sidebar-location">
+        <span class="weather-icon">&#9728;</span>
+        Hyderabad
+      </div>
+      <div class="sidebar-utils">
+        <button type="button" class="util-btn" title="Phone">&#128222;</button>
+        <button type="button" class="util-btn" title="Settings">&#9881;</button>
+        <button type="button" class="util-btn" title="Chat">&#128172;</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="analytics-main-wrap">
+    <header class="analytics-top-bar">
+      <h1 class="analytics-page-title">Analytics & Reports</h1>
+    </header>
+
+    <div class="analytics-filters">
+      <select id="junctionSelect" class="analytics-dropdown junction-dropdown" aria-label="Select Junction">
+        <option value="ecil">ECIL X Roads</option>
+        <option value="kothapet">Kothapet Junction</option>
+        <option value="tarnaka">Tarnaka Junction</option>
+        <option value="lb_nagar">LB Nagar Junction</option>
+      </select>
+      <select id="dateRangeSelect" class="analytics-dropdown" aria-label="Date Range">
+        <option value="7">Last 7 Days</option>
+        <option value="30">Last 30 Days</option>
+        <option value="custom">Custom</option>
+      </select>
+      <span id="dateRangeDisplay" class="date-range-display">April 16, 2024 – April 22, 2024</span>
+      <select id="modeFilter" class="analytics-dropdown" aria-label="Mode Filter">
+        <option value="all">All Modes</option>
+        <option value="ai">AI Mode</option>
+        <option value="manual">Manual Mode</option>
+      </select>
+      <button type="button" id="downloadReportBtn" class="download-report-btn">&#11015; Download Report</button>
+    </div>
+
+    <div class="analytics-content">
+      <!-- Section 1: Summary Metric Cards -->
+      <section class="analytics-summary-cards">
+        <div class="analytics-card card card-green">
+          <div class="card-icon">&#128663;</div>
+          <div class="card-content">
+            <span class="card-label">Total Vehicles Today</span>
+            <span class="card-value" id="totalVehicles">53,412</span>
+            <span class="card-compare" id="totalVehiclesCompare">↑ 8% from previous period</span>
+          </div>
+        </div>
+        <div class="analytics-card card card-blue">
+          <div class="card-icon">&#128339;</div>
+          <div class="card-content">
+            <span class="card-label">Peak Hour Traffic</span>
+            <span class="card-value" id="peakHourCount">8,945</span>
+            <span class="card-compare">5:00 PM – 6:00 PM</span>
+          </div>
+        </div>
+        <div class="analytics-card card card-yellow">
+          <div class="card-icon">&#9203;</div>
+          <div class="card-content">
+            <span class="card-label">Average Waiting Time</span>
+            <span class="card-value" id="avgWaiting">42 sec</span>
+            <span class="card-compare sc-down" id="avgWaitingCompare">▲ 16% Reduction</span>
+          </div>
+        </div>
+        <div class="analytics-card card card-red">
+          <div class="card-icon">&#128202;</div>
+          <div class="card-content">
+            <span class="card-label">Congestion Index</span>
+            <span class="card-value" id="congestionIndex">8%</span>
+            <span class="card-compare" id="congestionCompare">Last 7 Days</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2 & 3: Daily Traffic + Junction Comparison -->
+      <div class="analytics-row-two">
+        <section class="panel analytics-panel">
+          <h2 class="panel-title">Daily Traffic Trend</h2>
+          <div class="chart-wrap">
+            <canvas id="dailyTrafficChart"></canvas>
+          </div>
+          <p class="panel-footnote" id="dailyTrafficFootnote">Traffic increased by 9% compared to previous week.</p>
+        </section>
+        <section class="panel analytics-panel">
+          <h2 class="panel-title">Junction Comparison</h2>
+          <div class="junction-legend">
+            <span class="legend-item"><span class="legend-dot green"></span> Congestion %</span>
+            <span class="legend-item"><span class="legend-dot blue"></span> Signal Efficiency Score</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="junctionChart"></canvas>
+          </div>
+          <p class="panel-footnote">AI Mode improved average signal efficiency by 24% compared to Manual Mode.</p>
+        </section>
+      </div>
+
+      <!-- Section 4 & 5: Signal Efficiency + Incident Analytics -->
+      <div class="bottom-section">
+        <div class="left-column">
+          <div class="panel analytics-panel">
+            <h2 class="panel-title">Signal Efficiency</h2>
+            <div class="signal-mode-filters">
+              <label><input type="radio" name="signalMode" value="ai" checked /> AI Mode</label>
+              <label><input type="radio" name="signalMode" value="manual" /> Manual Mode</label>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="signalEfficiencyChart"></canvas>
+            </div>
+            <p class="panel-footnote">AI Mode improved signal efficiency by 24% compared to Manual Mode.</p>
+          </div>
+          <div class="panel analytics-panel">
+            <h2 class="panel-title">Incident Trend</h2>
+            <div class="chart-wrap chart-mini">
+              <canvas id="incidentTrendChart"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="right-column">
+          <div class="panel analytics-panel">
+            <h2 class="panel-title">Incident Analytics <span id="incidentPeriod">(Last 7 Days)</span></h2>
+            <div class="incident-stats-grid">
+              <div class="incident-stat-row"><span>Total Incidents</span><strong id="totalIncidents">28</strong></div>
+              <div class="incident-stat-row"><span>Emergency Overrides</span><strong id="emergencyOverrides">6</strong></div>
+              <div class="incident-stat-row"><span>Signal Jumping Cases</span><strong id="signalJumping">11</strong></div>
+              <div class="incident-stat-row"><span>Accidents Reported</span><strong id="accidents">4</strong></div>
+            </div>
+          </div>
+          <div class="panel analytics-panel">
+            <h2 class="panel-title">Incident Type Distribution</h2>
+            <div class="chart-wrap chart-incident-type">
+              <canvas id="incidentTypeChart"></canvas>
+            </div>
+          </div>
+          <div class="panel analytics-panel incident-insights-card">
+            <h2 class="panel-title">Incident Insights</h2>
+            <div class="incident-insights-grid">
+              <div class="insight-row"><span>Most Frequent Incident</span><strong>Signal Jumping</strong></div>
+              <div class="insight-row"><span>Highest Incident Day</span><strong>Thursday</strong></div>
+              <div class="insight-row"><span>Incident Growth vs Previous Period</span><strong class="sc-down">+12%</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin=""></script>
+  <script src="analytics.js"></script>
+</body>
+
+</html>

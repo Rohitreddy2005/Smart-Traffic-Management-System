@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal Control & AI Optimization - Smart Traffic Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="signal-control.css" />
+</head>
+
+<body>
+  <!-- Fixed Left Sidebar (same as dashboard/live traffic) -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">SP</div>
+      <span class="logo-text">STATE POLICE</span>
+      <span class="logo-sub">DASHBOARD</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">&#8962;</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="live-traffic.html" class="nav-item">
+        <span class="nav-icon">&#128247;</span>
+        <span>Live Traffic Monitoring</span>
+      </a>
+      <a href="signal-control.html" class="nav-item active">
+        <span class="nav-icon">&#9881;</span>
+        <span>Signal Control & Optimization</span>
+      </a>
+      <a href="analytics.html" class="nav-item">
+        <span class="nav-icon">&#128202;</span>
+        <span>Analytics & Reports</span>
+      </a>
+      <a href="incident-management.html" class="nav-item">
+        <span class="nav-icon">&#9888;</span>
+        <span>Incident / Emergency Management</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-date">Tuesday April 22, 2024</div>
+      <div class="sidebar-time">4:15 PM</div>
+      <div class="sidebar-location">
+        <span class="weather-icon">&#9728;</span>
+        Hyderabad
+      </div>
+      <div class="sidebar-utils">
+        <button type="button" class="util-btn" title="Phone">&#128222;</button>
+        <button type="button" class="util-btn" title="Settings">&#9881;</button>
+        <button type="button" class="util-btn" title="Chat">&#128172;</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="sc-main-wrap">
+    <!-- Top Bar -->
+    <header class="sc-top-bar">
+      <div class="sc-top-left">
+        <h1 class="sc-page-title">Signal Control & AI Optimization</h1>
+      </div>
+
+      <div class="sc-top-right">
+        <select id="scJunctionSelect" class="junction-dropdown" aria-label="Select Junction">
+          <option value="ecil">ECIL X Roads</option>
+          <option value="panjagutta">Panjagutta</option>
+          <option value="madhapur">Madhapur</option>
+          <option value="mehdipatnam">Mehdipatnam</option>
+          <option value="jubilee">Jubilee Hills</option>
+        </select>
+
+        <div class="mode-toggle" role="group" aria-label="Mode Toggle">
+          <button type="button" id="aiModeBtn" class="mode-btn active">AI Mode</button>
+          <button type="button" id="manualModeBtn" class="mode-btn">Manual Mode</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="sc-content">
+      <!-- SECTION 1: AI Mode Status -->
+      <section class="panel sc-status-panel">
+        <div class="sc-status-head">
+          <div class="sc-status-title">
+            <span class="badge badge-green" id="aiModeBadge">AI Mode Active</span>
+            <p class="sc-status-desc">Traffic signals are dynamically optimized using AI-based congestion prediction.</p>
+          </div>
+        </div>
+
+        <div class="sc-status-grid">
+          <div class="sc-status-block">
+            <h2 class="panel-title sc-section-title">Junction AI Controller Status</h2>
+            <div class="sc-kv">
+              <div class="sc-kv-row"><span class="sc-k">Model Version</span><span class="sc-v">v1.3</span></div>
+              <div class="sc-kv-row"><span class="sc-k">Local AI Status</span><span class="sc-v sc-v-good">Running</span></div>
+              <div class="sc-kv-row"><span class="sc-k">Last Optimization</span><span class="sc-v" id="lastOpt">12 sec ago</span></div>
+              <div class="sc-kv-row"><span class="sc-k">Data Source</span><span class="sc-v">Live Feed</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: AI Performance Metrics -->
+      <section class="sc-metrics">
+        <div class="sc-metric-card">
+          <div class="sc-metric-title">Traffic Flow Improvement</div>
+          <div class="sc-metric-row"><span>Current Congestion Index</span><strong>62%</strong></div>
+          <div class="sc-metric-row"><span>Previous Cycle</span><strong>74%</strong></div>
+          <div class="sc-metric-row"><span>Improvement</span><strong class="sc-down">↓ 12%</strong></div>
+        </div>
+
+        <div class="sc-metric-card">
+          <div class="sc-metric-title">Average Vehicle Delay Reduction</div>
+          <div class="sc-metric-row"><span>Current Delay</span><strong>34 sec</strong></div>
+          <div class="sc-metric-row"><span>Improvement</span><strong class="sc-down">↓ 10%</strong></div>
+          <div class="sc-metric-spacer"></div>
+        </div>
+
+        <div class="sc-metric-card">
+          <div class="sc-metric-title">Signal Efficiency Score</div>
+          <div class="sc-metric-big">87%</div>
+          <div class="sc-metric-sub">Current Cycle</div>
+        </div>
+
+        <div class="sc-metric-card">
+          <div class="sc-metric-title">AI Decision Confidence</div>
+          <div class="sc-metric-big">91%</div>
+          <div class="sc-metric-sub">Current Model Output</div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Direction Control Cards -->
+      <section class="sc-directions">
+        <div class="sc-direction-card signal-active" data-dir="north">
+          <div class="sc-dir-head">
+            <h3 class="sc-dir-title">North Direction</h3>
+            <span class="signal-badge signal-green sc-signal" id="scNorthSignal">GREEN</span>
+          </div>
+          <div class="sc-dir-body">
+            <div class="sc-dir-row"><span class="sc-dir-label">Timer</span><span class="sc-dir-value" id="scNorthTimer">28 sec</span></div>
+            <div class="sc-dir-row"><span class="sc-dir-label">Predicted Vehicle Density</span><span class="sc-density density-low" id="scNorthDensity">Low</span></div>
+            <div class="sc-dir-row"><span class="sc-dir-label">AI Recommended Time</span><span class="sc-dir-value" id="scNorthAI">45 sec</span></div>
+            <div class="sc-progress">
+              <div class="sc-progress-bar" id="scNorthBar" style="width: 32%"></div>
+            </div>
+          </div>
+          <div class="sc-dir-actions">
+            <button type="button" class="toggle-signal-btn red-btn sc-action-btn" data-action="toggleSignal" data-dir="north" disabled>Set Red</button>
+            <button type="button" class="sc-action-btn" data-action="incTime" data-dir="north" disabled>Increase Time</button>
+            <button type="button" class="sc-action-btn" data-action="decTime" data-dir="north" disabled>Decrease Time</button>
+          </div>
+        </div>
+
+        <div class="sc-direction-card signal-inactive" data-dir="east">
+          <div class="sc-dir-head">
+            <h3 class="sc-dir-title">East Direction</h3>
+            <span class="signal-badge signal-red sc-signal" id="scEastSignal">RED</span>
+          </div>
+          <div class="sc-dir-body">
+            <div class="sc-dir-row"><span class="sc-dir-label">Timer</span><span class="sc-dir-value" id="scEastTimer">9 sec</span></div>
+            <div class="sc-dir-row"><span class="sc-dir-label">Predicted Vehicle Density</span><span class="sc-density density-high" id="scEastDensity">High</span></div>
+            <div class="sc-dir-row"><span class="sc-dir-label">AI Recommended Time</span><span class="sc-dir-value" id="scEastAI">45 sec</span></div>
+            <div class="sc-progress">
+              <div class="sc-progress-bar" id="scEastBar" style="width: 78%"></div>
+            </div>
+          </div>
+          <div class="sc-dir-actions">
+            <button type="button" class="toggle-signal-btn green-btn sc-action-btn" data-action="toggleSignal" data-dir="east" disabled>Set Green</button>
+            <button type="button" class="sc-action-btn" data-action="incTime" data-dir="east" disabled>Increase Time</button>
+            <button type="button" class="sc-action-btn" data-action="decTime" data-dir="east" disabled>Decrease Time</button>
+          </div>
+        </div>
+
+        <div class="sc-direction-card signal-active" data-dir="south">
+          <div class="sc-dir-head">
+            <h3 class="sc-dir-title">South Direction</h3>
+            <span class="signal-badge signal-green sc-signal" id="scSouthSignal">GREEN</span>
+          </div>
+          <div class="sc-dir-body">
+            <div class="sc-dir-row"><span class="sc-dir-label">Timer</span><span class="sc-dir-value" id="scSouthTimer">9 sec</span></div>
+            <div class="sc-dir-row"><span class="sc-dir-label">Predicted Vehicle Density</span><span class="sc-density density-high" id="scSouthDensity">High</span></div>
+            <div class="sc-dir-row"><span class="sc-dir-label">AI Recommended Time</span><span class="sc-dir-value" id="scSouthAI">45 sec</span></div>
+            <div class="sc-progress">
+              <div class="sc-progress-bar" id="scSouthBar" style="width: 72%"></div>
+            </div>
+          </div>
+          <div class="sc-dir-actions">
+            <button type="button" class="toggle-signal-btn red-btn sc-action-btn" data-action="toggleSignal" data-dir="south" disabled>Set Red</button>
+            <button type="button" class="sc-action-btn" data-action="incTime" data-dir="south" disabled>Increase Time</button>
+            <button type="button" class="sc-action-btn" data-action="decTime" data-dir="south" disabled>Decrease Time</button>
+          </div>
+        </div>
+
+        <div class="sc-direction-card signal-inactive" data-dir="west">
+          <div class="sc-dir-head">
+            <h3 class="sc-dir-title">West Direction</h3>
+            <span class="signal-badge signal-red sc-signal" id="scWestSignal">RED</span>
+          </div>
+          <div class="sc-dir-body">
+            <div class="sc-dir-row"><span class="sc-dir-label">Timer</span><span class="sc-dir-value" id="scWestTimer">34 sec</span></div>
+            <div class="sc-dir-row"><span class="sc-dir-label">Predicted Vehicle Density</span><span class="sc-density density-high" id="scWestDensity">High</span></div>
+            <div class="sc-dir-row"><span class="sc-dir-label">AI Recommended Time</span><span class="sc-dir-value" id="scWestAI">35 sec</span></div>
+            <div class="sc-progress">
+              <div class="sc-progress-bar" id="scWestBar" style="width: 80%"></div>
+            </div>
+          </div>
+          <div class="sc-dir-actions">
+            <button type="button" class="toggle-signal-btn green-btn sc-action-btn" data-action="toggleSignal" data-dir="west" disabled>Set Green</button>
+            <button type="button" class="sc-action-btn" data-action="incTime" data-dir="west" disabled>Increase Time</button>
+            <button type="button" class="sc-action-btn" data-action="decTime" data-dir="west" disabled>Decrease Time</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: AI Traffic Improvement -->
+      <section class="panel sc-graph-panel">
+        <div class="sc-graph-head">
+          <h2 class="panel-title sc-section-title">AI Traffic Improvement</h2>
+        </div>
+        <div class="ai-improvement-section">
+          <div class="graph-container">
+            <div class="sc-chart-wrap">
+              <canvas id="aiImprovementChart"></canvas>
+            </div>
+            <p class="sc-graph-foot">AI has reduced average congestion by <strong>14%</strong> over last 10 cycles.</p>
+          </div>
+          <div class="graph-side-panel">
+            <div class="congestion-summary-card">
+              <h3 class="congestion-summary-title">Congestion Summary</h3>
+              <div class="congestion-summary-row"><span>Average (AI)</span><strong>66%</strong></div>
+              <div class="congestion-summary-row"><span>Baseline (Manual)</span><strong>83%</strong></div>
+              <div class="congestion-summary-row"><span>Improvement</span><strong class="sc-down">↓ 17%</strong></div>
+            </div>
+            <button type="button" id="emergencyCorridorBtn" class="sc-emergency-btn">Activate Emergency Corridor</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin=""></script>
+  <script src="signal-control.js"></script>
+</body>
+
+</html>

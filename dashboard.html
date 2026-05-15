@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Traffic Management System - Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+
+<body>
+  <!-- Fixed Left Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">SP</div>
+      <span class="logo-text">STATE POLICE</span>
+      <span class="logo-sub">DASHBOARD</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active">
+        <span class="nav-icon">&#8962;</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="live-traffic.html" class="nav-item">
+        <span class="nav-icon">&#128247;</span>
+        <span>Live Traffic Monitoring</span>
+      </a>
+      <a href="signal-control.html" class="nav-item">
+        <span class="nav-icon">&#9881;</span>
+        <span>Signal Control & Optimization</span>
+      </a>
+      <a href="analytics.html" class="nav-item">
+        <span class="nav-icon">&#128202;</span>
+        <span>Analytics & Reports</span>
+      </a>
+      <a href="incident-management.html" class="nav-item">
+        <span class="nav-icon">&#9888;</span>
+        <span>Incident / Emergency Management</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-date">Tuesday April 22, 2024</div>
+      <div class="sidebar-time">4:15 PM</div>
+      <div class="sidebar-location">
+        <span class="weather-icon">&#9728;</span>
+        Hyderabad
+      </div>
+      <div class="sidebar-utils">
+        <button type="button" class="util-btn" title="Phone">&#128222;</button>
+        <button type="button" class="util-btn" title="Settings">&#9881;</button>
+        <button type="button" class="util-btn" title="Chat">&#128172;</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+    <!-- Top Header -->
+    <header class="top-header">
+      <h1 class="header-title">Smart Traffic Management System</h1>
+      <div class="header-user">
+        <span class="user-name">Traffic Police Rohit Reddy</span>
+        <div class="user-avatar"></div>
+        <span class="user-dropdown">&#9660;</span>
+      </div>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="summary-cards">
+      <div class="card card-green">
+        <div class="card-icon">&#128663;</div>
+        <div class="card-content">
+          <span class="card-label">Congested Junctions</span>
+          <span class="card-value">18</span>
+        </div>
+        <div class="card-bars"></div>
+      </div>
+      <div class="card card-red">
+        <div class="card-icon">&#9888;</div>
+        <div class="card-content">
+          <span class="card-label">Today's Incidents</span>
+          <span class="card-value">5</span>
+        </div>
+        <div class="card-bars"></div>
+      </div>
+      <div class="card card-yellow">
+        <div class="card-icon">&#9888;</div>
+        <div class="card-content">
+          <span class="card-label">Pending Violations</span>
+          <span class="card-value">42</span>
+        </div>
+        <div class="card-bars"></div>
+      </div>
+      <div class="card card-blue">
+        <div class="card-icon">&#128248;</div>
+        <div class="card-content">
+          <span class="card-label">ANPR Alerts</span>
+          <span class="card-value">1,095</span>
+        </div>
+        <div class="card-bars"></div>
+      </div>
+    </section>
+
+    <!-- Two-Column Main Content -->
+    <div class="content-grid">
+      <!-- Left Column -->
+      <div class="content-left">
+        <!-- City Traffic Overview (live map) -->
+        <div class="panel map-panel">
+          <div class="panel-head">
+            <h2 class="panel-title">City Traffic Overview</h2>
+            <div class="panel-head-right">
+              <button type="button" class="icon-btn">&#8942;</button>
+              <button type="button" class="icon-btn">&#8635;</button>
+            </div>
+          </div>
+          <div class="map-container">
+            <div id="map" class="map-leaflet"></div>
+          </div>
+        </div>
+
+        <!-- Emergency Quick Actions - control cards -->
+        <div class="panel actions-panel">
+          <h2 class="panel-title">Emergency Quick Actions</h2>
+          <div class="quick-actions">
+            <article class="emergency-card">
+              <h3 class="emergency-card-title">Ambulance Dispatch</h3>
+              <div class="emergency-card-data">
+                <div class="emergency-row"><span class="emergency-label">Active Ambulances:</span><span class="emergency-value">12</span></div>
+                <div class="emergency-row"><span class="emergency-label">On Duty:</span><span class="emergency-value">9</span></div>
+                <div class="emergency-row"><span class="emergency-label">Available:</span><span class="emergency-value">3</span></div>
+                <div class="emergency-row"><span class="emergency-label">Last Dispatch:</span><span class="emergency-value">3 mins ago</span></div>
+              </div>
+              <div class="emergency-status">
+                <span class="emergency-status-dot status-green"></span>
+                <span class="emergency-status-text">Operational</span>
+              </div>
+              <button type="button" class="emergency-card-btn emergency-btn-ambulance">Dispatch Now</button>
+            </article>
+            <article class="emergency-card">
+              <h3 class="emergency-card-title">Patrol Unit Alert</h3>
+              <div class="emergency-card-data">
+                <div class="emergency-row"><span class="emergency-label">Active Patrol Units:</span><span class="emergency-value">18</span></div>
+                <div class="emergency-row"><span class="emergency-label">Units Near Incident:</span><span class="emergency-value">4</span></div>
+                <div class="emergency-row"><span class="emergency-label">Avg Response Time:</span><span class="emergency-value">6 mins</span></div>
+                <div class="emergency-row"><span class="emergency-label">Last Alert:</span><span class="emergency-value">5 mins ago</span></div>
+              </div>
+              <div class="emergency-status">
+                <span class="emergency-status-dot status-green"></span>
+                <span class="emergency-status-text">Monitoring</span>
+              </div>
+              <button type="button" class="emergency-card-btn emergency-btn-patrol">Send Alert</button>
+            </article>
+            <article class="emergency-card">
+              <h3 class="emergency-card-title">Signal Control</h3>
+              <div class="emergency-card-data">
+                <div class="emergency-row"><span class="emergency-label">Signals Under Maintenance:</span><span class="emergency-value">2</span></div>
+                <div class="emergency-row"><span class="emergency-label">Currently Closed:</span><span class="emergency-value">1</span></div>
+                <div class="emergency-row"><span class="emergency-label">Last Override:</span><span class="emergency-value">Panjagutta</span></div>
+                <div class="emergency-row"><span class="emergency-label">Auto Mode:</span><span class="emergency-value">Enabled</span></div>
+              </div>
+              <div class="emergency-status">
+                <span class="emergency-status-dot status-yellow"></span>
+                <span class="emergency-status-text">Controlled</span>
+              </div>
+              <button type="button" class="emergency-card-btn emergency-btn-signal">Control Signal</button>
+            </article>
+            <article class="emergency-card">
+              <h3 class="emergency-card-title">Broadcast Alert</h3>
+              <div class="emergency-card-data">
+                <div class="emergency-row"><span class="emergency-label">Active Public Alerts:</span><span class="emergency-value">3</span></div>
+                <div class="emergency-row"><span class="emergency-label">Last Broadcast:</span><span class="emergency-value">10 mins ago</span></div>
+                <div class="emergency-row"><span class="emergency-label">Target Zones:</span><span class="emergency-value">Ameerpet, Madhapur</span></div>
+                <div class="emergency-row"><span class="emergency-label">SMS Sent:</span><span class="emergency-value">2340</span></div>
+              </div>
+              <div class="emergency-status">
+                <span class="emergency-status-dot status-green"></span>
+                <span class="emergency-status-text">Active</span>
+              </div>
+              <button type="button" class="emergency-card-btn emergency-btn-broadcast">Send Broadcast</button>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="content-right">
+        <!-- Traffic Alerts -->
+        <div class="panel alerts-panel">
+          <h2 class="panel-title">Traffic Alerts</h2>
+          <ul class="alerts-list">
+            <li class="alert-item alert-accident">
+              <span class="alert-icon red">&#9888;</span>
+              <div class="alert-body">
+                <span class="alert-text">Accident reported at Punjagutta</span>
+                <span class="alert-time">5 mins ago</span>
+              </div>
+            </li>
+            <li class="alert-item alert-breakdown">
+              <span class="alert-icon yellow">&#9888;</span>
+              <div class="alert-body">
+                <span class="alert-text">Vehicle broken-down at Banjara Hills Rd #1</span>
+                <span class="alert-time">12 mins ago</span>
+              </div>
+            </li>
+            <li class="alert-item alert-congestion">
+              <span class="alert-icon purple">&#128680;</span>
+              <div class="alert-body">
+                <span class="alert-text">Heavy traffic congestion at Ameerpet X Road</span>
+                <span class="alert-time">25 mins ago</span>
+              </div>
+            </li>
+            <li class="alert-item alert-anpr">
+              <span class="alert-icon blue">&#128248;</span>
+              <div class="alert-body">
+                <span class="alert-text">ANPR: Over-speeding detected (KA02AB435)</span>
+                <span class="alert-time">30 mins ago</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Traffic Violations Chart (Chart.js) -->
+        <div class="panel chart-panel">
+          <h2 class="panel-title">Traffic Violations Today – Last 7 Hours</h2>
+          <div class="chart-wrap">
+            <canvas id="violationsChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Recent Violations -->
+        <div class="panel violations-panel">
+          <h2 class="panel-title">Recent Violations</h2>
+          <ul class="violations-list">
+            <li class="violation-item">
+              <span class="violation-icon red">&#9888;</span>
+              <div class="violation-body">
+                <span class="violation-type">Signal Jumping</span>
+                <span class="violation-id">AP09BY2345</span>
+                <span class="violation-loc">NTR Marg</span>
+                <span class="violation-time">3 mins ago</span>
+              </div>
+            </li>
+            <li class="violation-item">
+              <span class="violation-icon yellow">&#128676;</span>
+              <div class="violation-body">
+                <span class="violation-type">Over Speeding</span>
+                <span class="violation-id">KA03MN9988</span>
+                <span class="violation-loc">Madhapur</span>
+                <span class="violation-time">8 mins ago</span>
+              </div>
+            </li>
+            <li class="violation-item">
+              <span class="violation-icon blue">&#128664;</span>
+              <div class="violation-body">
+                <span class="violation-type">No Helmet</span>
+                <span class="violation-id">TS08AB7654</span>
+                <span class="violation-loc">Jubilee Hills</span>
+                <span class="violation-time">17 mins ago</span>
+              </div>
+            </li>
+            <li class="violation-item">
+              <span class="violation-icon blue">&#128680;</span>
+              <div class="violation-body">
+                <span class="violation-type">Wrong Lane</span>
+                <span class="violation-id">TS09XY1122</span>
+                <span class="violation-loc">Ameerpet</span>
+                <span class="violation-time">22 mins ago</span>
+              </div>
+            </li>
+            <li class="violation-item">
+              <span class="violation-icon red">&#9888;</span>
+              <div class="violation-body">
+                <span class="violation-type">No Seat Belt</span>
+                <span class="violation-id">AP31CD8899</span>
+                <span class="violation-loc">Secunderabad</span>
+                <span class="violation-time">31 mins ago</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin=""></script>
+  <script src="dashboard.js"></script>
+</body>
+
+</html>

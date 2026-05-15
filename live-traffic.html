@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Traffic Monitoring - Smart Traffic Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="live-traffic.css" />
+</head>
+
+<body>
+  <!-- Fixed Left Sidebar (same as dashboard) -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">SP</div>
+      <span class="logo-text">STATE POLICE</span>
+      <span class="logo-sub">DASHBOARD</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">&#8962;</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="live-traffic.html" class="nav-item active">
+        <span class="nav-icon">&#128247;</span>
+        <span>Live Traffic Monitoring</span>
+      </a>
+      <a href="signal-control.html" class="nav-item">
+        <span class="nav-icon">&#9881;</span>
+        <span>Signal Control & Optimization</span>
+      </a>
+      <a href="analytics.html" class="nav-item">
+        <span class="nav-icon">&#128202;</span>
+        <span>Analytics & Reports</span>
+      </a>
+      <a href="incident-management.html" class="nav-item">
+        <span class="nav-icon">&#9888;</span>
+        <span>Incident / Emergency Management</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-date">Tuesday April 22, 2024</div>
+      <div class="sidebar-time">4:15 PM</div>
+      <div class="sidebar-location">
+        <span class="weather-icon">&#9728;</span>
+        Hyderabad
+      </div>
+      <div class="sidebar-utils">
+        <button type="button" class="util-btn" title="Phone">&#128222;</button>
+        <button type="button" class="util-btn" title="Settings">&#9881;</button>
+        <button type="button" class="util-btn" title="Chat">&#128172;</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="live-main-wrap">
+    <!-- Top Bar -->
+    <header class="live-top-bar">
+      <div class="live-top-left">
+        <h1 class="live-page-title">Live Traffic Monitoring</h1>
+        <p class="live-subtitle">Monitoring: <span id="currentJunction">ECIL X Roads</span></p>
+      </div>
+      <div class="live-top-right">
+        <select id="junctionSelect" class="junction-dropdown">
+          <option value="ecil">ECIL X Roads</option>
+          <option value="panjagutta">Panjagutta</option>
+          <option value="madhapur">Madhapur</option>
+          <option value="mehdipatnam">Mehdipatnam</option>
+          <option value="jubilee">Jubilee Hills</option>
+        </select>
+        <button type="button" class="signal-opt-btn" onclick="window.location.href = 'signal-control.html';">Go to Signal Optimization</button>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <div class="live-content-grid">
+      <!-- Left: 4 Direction Monitoring Grid (2x2) -->
+      <div class="directions-grid">
+        <!-- North Direction -->
+        <div class="direction-card">
+          <h3 class="direction-label">North Direction</h3>
+          <div class="video-placeholder" id="northVideoContainer">
+            <div class="video-empty">No video uploaded</div>
+            <video id="northVideoPreview" class="video-preview" controls></video>
+            <input type="file" id="northVideo" accept="video/*" class="video-input" />
+            <label for="northVideo" class="upload-video-btn">Upload Video</label>
+            <div id="northVideoName" class="video-filename"></div>
+          </div>
+          <div class="direction-stats">
+            <div class="stat-row">
+              <span class="stat-label">Signal:</span>
+              <span class="signal-badge signal-green" id="northSignal">GREEN</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Timer:</span>
+              <span class="stat-value" id="northTimer">18 sec</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Vehicles Waiting:</span>
+              <span class="stat-value" id="northVehicles">23</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Average Speed:</span>
+              <span class="stat-value" id="northSpeed">22 km/h</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- East Direction -->
+        <div class="direction-card">
+          <h3 class="direction-label">East Direction</h3>
+          <div class="video-placeholder" id="eastVideoContainer">
+            <div class="video-empty">No video uploaded</div>
+            <video id="eastVideoPreview" class="video-preview" controls></video>
+            <input type="file" id="eastVideo" accept="video/*" class="video-input" />
+            <label for="eastVideo" class="upload-video-btn">Upload Video</label>
+            <div id="eastVideoName" class="video-filename"></div>
+          </div>
+          <div class="direction-stats">
+            <div class="stat-row">
+              <span class="stat-label">Signal:</span>
+              <span class="signal-badge signal-red" id="eastSignal">RED</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Timer:</span>
+              <span class="stat-value" id="eastTimer">42 sec</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Vehicles Waiting:</span>
+              <span class="stat-value" id="eastVehicles">45</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Average Speed:</span>
+              <span class="stat-value" id="eastSpeed">8 km/h</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- South Direction -->
+        <div class="direction-card">
+          <h3 class="direction-label">South Direction</h3>
+          <div class="video-placeholder" id="southVideoContainer">
+            <div class="video-empty">No video uploaded</div>
+            <video id="southVideoPreview" class="video-preview" controls></video>
+            <input type="file" id="southVideo" accept="video/*" class="video-input" />
+            <label for="southVideo" class="upload-video-btn">Upload Video</label>
+            <div id="southVideoName" class="video-filename"></div>
+          </div>
+          <div class="direction-stats">
+            <div class="stat-row">
+              <span class="stat-label">Signal:</span>
+              <span class="signal-badge signal-green" id="southSignal">GREEN</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Timer:</span>
+              <span class="stat-value" id="southTimer">12 sec</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Vehicles Waiting:</span>
+              <span class="stat-value" id="southVehicles">8</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Average Speed:</span>
+              <span class="stat-value" id="southSpeed">28 km/h</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- West Direction -->
+        <div class="direction-card">
+          <h3 class="direction-label">West Direction</h3>
+          <div class="video-placeholder" id="westVideoContainer">
+            <div class="video-empty">No video uploaded</div>
+            <video id="westVideoPreview" class="video-preview" controls></video>
+            <input type="file" id="westVideo" accept="video/*" class="video-input" />
+            <label for="westVideo" class="upload-video-btn">Upload Video</label>
+            <div id="westVideoName" class="video-filename"></div>
+          </div>
+          <div class="direction-stats">
+            <div class="stat-row">
+              <span class="stat-label">Signal:</span>
+              <span class="signal-badge signal-red" id="westSignal">RED</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Timer:</span>
+              <span class="stat-value" id="westTimer">35 sec</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Vehicles Waiting:</span>
+              <span class="stat-value" id="westVehicles">31</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Average Speed:</span>
+              <span class="stat-value" id="westSpeed">15 km/h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side Panel -->
+      <aside class="live-right-panel">
+        <!-- A. Junction Summary -->
+        <section class="panel-section">
+          <h4 class="panel-section-title">Junction Summary</h4>
+          <div class="summary-item">
+            <span class="summary-label">Total Vehicles Waiting</span>
+            <span class="summary-value" id="totalVehicles">107</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Current Active Signal</span>
+            <span class="summary-value" id="activeSignal">North</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Cycle Duration</span>
+            <span class="summary-value" id="cycleDuration">120 sec</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Congestion Level</span>
+            <span class="summary-value congestion-moderate" id="congestionLevel">Moderate</span>
+          </div>
+        </section>
+
+        <!-- B. Alerts at This Junction -->
+        <section class="panel-section">
+          <h4 class="panel-section-title">Alerts at This Junction</h4>
+          <div class="alert-item">
+            <span class="alert-label">Over Speeding</span>
+            <span class="alert-count">3 detected</span>
+          </div>
+          <div class="alert-item">
+            <span class="alert-label">Signal Jumping</span>
+            <span class="alert-count">1 detected</span>
+          </div>
+          <div class="alert-item">
+            <span class="alert-label">Emergency Vehicle Detected</span>
+            <span class="alert-count alert-none">No</span>
+          </div>
+        </section>
+
+        <!-- C. Traffic Trend (Mini Chart) -->
+        <section class="panel-section">
+          <h4 class="panel-section-title">Traffic Trend</h4>
+          <div class="trend-chart-container">
+            <canvas id="trafficTrendChart"></canvas>
+          </div>
+          <p class="trend-label">Last 30 mins traffic flow</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="live-traffic.js"></script>
+</body>
+
+</html>

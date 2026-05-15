@@ -1,0 +1,347 @@
+/* ============================================
+   Analytics & Reports
+   Same theme, spacing, card styling as dashboard
+   ============================================ */
+
+.analytics-main-wrap {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+}
+
+.analytics-top-bar {
+  background: var(--bg-white);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--border);
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+}
+
+.analytics-page-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+/* Filter row */
+.analytics-filters {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.analytics-dropdown,
+.junction-dropdown {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  min-width: 160px;
+}
+
+.analytics-dropdown:focus,
+.junction-dropdown:focus {
+  outline: none;
+  border-color: var(--blue-main);
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.1);
+}
+
+.date-range-display {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 220px;
+}
+
+.download-report-btn {
+  margin-left: auto;
+  padding: 10px 18px;
+  background: var(--blue-main);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.download-report-btn:hover {
+  background: var(--blue-dark);
+  transform: translateY(-1px);
+}
+
+/* Content */
+.analytics-content {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Section 1: Summary cards */
+.analytics-summary-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.analytics-card {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+}
+
+.analytics-card .card-content {
+  gap: 6px;
+}
+
+.card-compare {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.sc-down {
+  color: #16a34a;
+}
+
+/* Rows */
+.analytics-row-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Bottom section: Signal Efficiency + Incident Analytics */
+.bottom-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+}
+
+.bottom-section canvas {
+  max-height: 220px;
+}
+
+.analytics-panel {
+  min-height: 0;
+}
+
+.analytics-panel .chart-wrap {
+  min-height: 220px;
+  height: 220px;
+}
+
+.analytics-panel .chart-wrap canvas {
+  width: 100% !important;
+  height: 220px !important;
+}
+
+.panel-footnote {
+  margin: 12px 0 0 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* Junction legend */
+.junction-legend {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.legend-dot.green {
+  background: #16a34a;
+}
+
+.legend-dot.blue {
+  background: var(--blue-main);
+}
+
+/* Signal mode filters */
+.signal-mode-filters {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.signal-mode-filters label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--text-dark);
+}
+
+/* Incident panel */
+.incident-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.incident-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+  margin-bottom: 16px;
+}
+
+.incident-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.incident-stat-row strong {
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+.incident-subtitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0 0 8px 0;
+}
+
+.chart-incident-type {
+  height: 180px;
+  max-height: 220px;
+}
+
+.chart-incident-type canvas {
+  max-height: 220px !important;
+  height: 180px !important;
+}
+
+.chart-small {
+  min-height: 140px !important;
+  height: 140px !important;
+}
+
+.chart-small canvas {
+  height: 140px !important;
+}
+
+.chart-mini {
+  min-height: 100px;
+  height: 100px;
+  max-height: 180px;
+}
+
+.chart-mini canvas {
+  max-height: 180px !important;
+  height: 100px !important;
+}
+
+/* Incident Insights card */
+.incident-insights-card {
+  flex: 1;
+  min-height: 0;
+}
+
+.incident-insights-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.insight-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.insight-row:last-child {
+  border-bottom: none;
+}
+
+.insight-row strong {
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+@media (max-width: 1200px) {
+  .analytics-summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .analytics-row-two {
+    grid-template-columns: 1fr;
+  }
+
+  .bottom-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .analytics-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .download-report-btn {
+    margin-left: 0;
+  }
+
+  .analytics-summary-cards {
+    grid-template-columns: 1fr;
+  }
+}

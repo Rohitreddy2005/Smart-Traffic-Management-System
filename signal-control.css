@@ -1,0 +1,574 @@
+/* ============================================
+   Signal Control & AI Optimization
+   Keeps dashboard/live-traffic look & spacing
+   ============================================ */
+
+.sc-main-wrap {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  background: #f4f6f9;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top bar (refined spacing and alignment) */
+.sc-top-bar {
+  background: #ffffff;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--border);
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+}
+
+.sc-page-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.sc-top-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+/* Mode toggle (clean, smooth transitions) */
+.mode-toggle {
+  display: inline-flex;
+  background: #eef2ff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.mode-btn {
+  height: 34px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, opacity 0.2s ease;
+}
+
+.mode-btn.active {
+  background: var(--blue-main);
+  color: #fff;
+}
+
+.mode-btn:not(.active) {
+  opacity: 0.7;
+}
+
+.mode-btn:not(.active):hover {
+  opacity: 1;
+}
+
+.badge-blue {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.sc-content {
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 0;
+}
+
+.sc-section-title {
+  margin: 0 0 10px 0;
+}
+
+/* Section 1 (refined height and layout) */
+.sc-status-panel {
+  border-radius: 12px;
+  padding: 18px 22px;
+  border: 1px solid var(--border);
+}
+
+.sc-status-head {
+  margin-bottom: 16px;
+}
+
+.sc-status-title {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sc-status-title .badge {
+  font-size: 0.8rem;
+  padding: 6px 12px;
+  font-weight: 700;
+  align-self: flex-start;
+}
+
+.sc-status-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.sc-status-grid {
+  margin-top: 16px;
+}
+
+.sc-kv {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+}
+
+.sc-kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.sc-kv-row:nth-child(odd) {
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 10px;
+}
+
+.sc-kv-row:nth-child(even) {
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 10px;
+}
+
+.sc-kv-row:nth-last-child(-n+2) {
+  border-bottom: none;
+  padding-bottom: 8px;
+}
+
+.sc-k {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.sc-v {
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.sc-v-good {
+  color: #16a34a;
+}
+
+/* Section 2: metric cards (equal height, hover, stronger shadow) */
+.sc-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.sc-metric-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  padding: 18px 20px;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sc-metric-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.sc-metric-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  color: var(--text-dark);
+}
+
+.sc-metric-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.sc-metric-row strong {
+  color: var(--text-dark);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.sc-down {
+  color: #16a34a;
+}
+
+.sc-metric-big {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.sc-metric-sub {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.sc-metric-spacer {
+  height: 8px;
+}
+
+/* Section 3: direction control cards (colored left border, better spacing) */
+.sc-directions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.sc-direction-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  transition: border-left-color 0.3s ease;
+}
+
+/* Colored left border based on signal state */
+.sc-direction-card.signal-active {
+  border-left-color: #16a34a;
+}
+
+.sc-direction-card.signal-inactive {
+  border-left-color: #dc2626;
+}
+
+/* Fade transition for mode switching */
+.sc-status-panel,
+.sc-metric-card,
+.sc-direction-card {
+  transition: opacity 0.3s ease;
+}
+
+.sc-status-panel.fade-transition,
+.sc-metric-card.fade-transition,
+.sc-direction-card.fade-transition {
+  opacity: 0.7;
+}
+
+.sc-dir-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.sc-dir-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.sc-dir-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sc-dir-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.sc-dir-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.sc-dir-value {
+  color: var(--text-dark);
+  font-weight: 800;
+  text-align: right;
+}
+
+.sc-dir-row:first-child .sc-dir-value {
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.sc-density {
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.density-low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.density-medium {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.density-high {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.sc-progress {
+  height: 12px;
+  background: #eef2f7;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  margin-top: 4px;
+}
+
+.sc-progress-bar {
+  height: 100%;
+  background: var(--blue-main);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.sc-dir-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.sc-action-btn {
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.sc-action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  background: #f8fafc;
+}
+
+.sc-action-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Toggle signal button (Set Green / Set Red) */
+.toggle-signal-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.toggle-signal-btn.green-btn {
+  background-color: #e6f7ec;
+  color: #1e7e34;
+  border: 1px solid #b7e4c7;
+}
+
+.toggle-signal-btn.red-btn {
+  background-color: #fdecea;
+  color: #c82333;
+  border: 1px solid #f5c6cb;
+}
+
+.toggle-signal-btn.green-btn:hover:not(:disabled) {
+  background-color: #d4edda;
+}
+
+.toggle-signal-btn.red-btn:hover:not(:disabled) {
+  background-color: #f8d7da;
+}
+
+/* Section 4: AI Improvement (2fr 1fr layout) */
+.sc-graph-panel {
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+
+.ai-improvement-section {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.graph-container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.graph-container .sc-chart-wrap {
+  height: 240px;
+}
+
+.graph-container .sc-chart-wrap canvas {
+  max-width: 100%;
+  height: 240px !important;
+}
+
+.sc-chart-wrap {
+  height: 240px;
+}
+
+.sc-chart-wrap canvas {
+  height: 240px !important;
+}
+
+.sc-graph-foot {
+  margin: 10px 0 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.graph-side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.congestion-summary-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.congestion-summary-title {
+  margin: 0 0 12px 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.congestion-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.congestion-summary-row strong {
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+.sc-emergency-btn {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 12px;
+  background: #dc2626;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease, background 0.2s ease;
+  box-shadow: 0 10px 22px rgba(220, 38, 38, 0.25);
+}
+
+.sc-emergency-btn:hover {
+  transform: translateY(-2px);
+  background: #b91c1c;
+  filter: brightness(0.95);
+  box-shadow: 0 14px 28px rgba(220, 38, 38, 0.35);
+}
+
+.sc-emergency-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 18px rgba(220, 38, 38, 0.3);
+}
+
+@media (max-width: 1200px) {
+  .sc-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ai-improvement-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sc-top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .sc-top-right {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sc-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-directions {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-improvement-section {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-emergency-btn {
+    width: 100%;
+  }
+}
+
